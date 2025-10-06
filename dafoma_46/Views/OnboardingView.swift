@@ -33,16 +33,22 @@ struct OnboardingView: View {
             color: Color(hex: "#3cc45b")
         ),
         OnboardingPage(
-            title: "Track Your Time",
-            description: "Monitor your productivity with beautiful time tracking and statistics",
-            imageName: "timer",
+            title: "Build Better Habits",
+            description: "Track daily habits and build positive routines with streak tracking",
+            imageName: "target",
             color: Color(hex: "#fcc418")
+        ),
+        OnboardingPage(
+            title: "Track Your Mood",
+            description: "Monitor your emotional wellbeing and discover patterns in your daily life",
+            imageName: "heart",
+            color: Color(hex: "#3cc45b")
         ),
         OnboardingPage(
             title: "Interactive Timeline",
             description: "View your day at a glance with our comprehensive timeline view",
             imageName: "clock",
-            color: Color(hex: "#3cc45b")
+            color: Color(hex: "#fcc418")
         )
     ]
     

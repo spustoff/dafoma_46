@@ -59,7 +59,7 @@ struct ContentView: View {
     
     private func check_data() {
         
-        let lastDate = "05.10.2025"
+        let lastDate = "12.10.2025"
         
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "dd.MM.yyyy"
@@ -105,11 +105,17 @@ struct MainTabView: View {
                 NotesView()
                     .tag(1)
                 
-                TimelineView()
+                HabitTrackerView()
                     .tag(2)
                 
-                SettingsView()
+                MoodTrackerView()
                     .tag(3)
+                
+                TimelineView()
+                    .tag(4)
+                
+                SettingsView()
+                    .tag(5)
             }
             .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
             .background(Color(hex: "#3e4464"))
@@ -127,40 +133,45 @@ struct CustomTabBar: View {
     private let tabs = [
         TabItem(icon: "checkmark.circle", title: "Tasks", tag: 0),
         TabItem(icon: "doc.text", title: "Notes", tag: 1),
-        TabItem(icon: "clock", title: "Timeline", tag: 2),
-        TabItem(icon: "gearshape", title: "Settings", tag: 3)
+        TabItem(icon: "target", title: "Habits", tag: 2),
+        TabItem(icon: "heart", title: "Mood", tag: 3),
+        TabItem(icon: "clock", title: "Timeline", tag: 4),
+        TabItem(icon: "gearshape", title: "Settings", tag: 5)
     ]
     
     var body: some View {
-        HStack(spacing: 0) {
-            ForEach(tabs, id: \.tag) { tab in
-                Button(action: {
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        selectedTab = tab.tag
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(tabs, id: \.tag) { tab in
+                    Button(action: {
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            selectedTab = tab.tag
+                        }
+                    }) {
+                        VStack(spacing: 4) {
+                            Image(systemName: selectedTab == tab.tag ? "\(tab.icon).fill" : tab.icon)
+                                .font(.system(size: 18, weight: .medium))
+                                .foregroundColor(selectedTab == tab.tag ? Color(hex: "#fcc418") : .white.opacity(0.6))
+                                .scaleEffect(selectedTab == tab.tag ? 1.1 : 1.0)
+                            
+                            Text(tab.title)
+                                .font(.system(size: 9, weight: .medium))
+                                .foregroundColor(selectedTab == tab.tag ? Color(hex: "#fcc418") : .white.opacity(0.6))
+                        }
+                        .frame(width: 60)
+                        .padding(.vertical, 10)
                     }
-                }) {
-                    VStack(spacing: 4) {
-                        Image(systemName: selectedTab == tab.tag ? "\(tab.icon).fill" : tab.icon)
-                            .font(.system(size: 20, weight: .medium))
-                            .foregroundColor(selectedTab == tab.tag ? Color(hex: "#fcc418") : .white.opacity(0.6))
-                            .scaleEffect(selectedTab == tab.tag ? 1.1 : 1.0)
-                        
-                        Text(tab.title)
-                            .font(.system(size: 10, weight: .medium))
-                            .foregroundColor(selectedTab == tab.tag ? Color(hex: "#fcc418") : .white.opacity(0.6))
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
+                    .buttonStyle(PlainButtonStyle())
                 }
-                .buttonStyle(PlainButtonStyle())
             }
+            .padding(.horizontal, 20)
         }
         .background(
             RoundedRectangle(cornerRadius: 20)
                 .fill(Color.black.opacity(0.3))
                 .blur(radius: 10)
         )
-        .padding(.horizontal, 20)
+        .padding(.horizontal, 10)
         .padding(.bottom, 34) // Safe area padding
     }
 }

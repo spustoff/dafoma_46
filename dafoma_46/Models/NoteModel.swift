@@ -35,3 +35,4 @@ struct NoteModel: Identifiable, Codable {
         self.modifiedDate = Date()
     }
 }
+

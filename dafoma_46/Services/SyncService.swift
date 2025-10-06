@@ -54,3 +54,4 @@ class SyncService: ObservableObject {
         appTheme = "default"
     }
 }
+

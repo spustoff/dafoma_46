@@ -119,3 +119,4 @@ class TimeTrackerViewModel: ObservableObject {
         return stats
     }
 }
+
